@@ -9,7 +9,7 @@ Morse Watcher is made for reading another person's light signal: a flashlight, h
 - Platform: iPhone and iPad (iOS / iPadOS 18 or later) and Android phones (Android 7.0 or later)
 - App Store: https://apps.apple.com/us/app/morse-watcher/id6759511765?pt=128579831&ct=llms&mt=8
 - Google Play: https://play.google.com/store/apps/details?id=com.morsewatcher.app&utm_source=morsewatcher.com&utm_medium=web&utm_campaign=llms
-- Price: free download with a 14-day free trial; then $4.99/month or $49.99/year on iPhone, or $1.99/month or $7.99/year on Android (US prices). The SOS and alert strobe buttons stay free.
+- Price: free download with a 14-day free preview; then $4.99/month or $49.99/year on iPhone, or $1.99/month or $7.99/year on Android (US prices). The SOS and alert strobe buttons stay free.
 - Works offline: decoding and sending need no network, so it suits hiking, camping and emergencies.
 
 ## What it does
