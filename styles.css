@@ -1351,6 +1351,207 @@ img {
   line-height: 1.55;
 }
 
+/* Animated scene for each use (uses.js). On hover or tap the item's icon and text
+   fade out and the scene plays in their place. It has no frame, its edges melt
+   into the page, and nothing else on the page moves. */
+.use-item {
+  position: relative;
+}
+
+.use-item[data-use] > :not(.use-scene) {
+  transition: opacity 180ms ease, transform 700ms var(--spring-bouncy); /* the icon's hover spring */
+}
+
+.use-item.is-open > :not(.use-scene) {
+  opacity: 0;
+}
+
+.use-scene {
+  position: absolute;
+  inset-block: -10px;
+  inset-inline: -14px -10px;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s 220ms;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 16px calc(100% - 10px), transparent), linear-gradient(transparent, #000 8px calc(100% - 8px), transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 16px calc(100% - 10px), transparent), linear-gradient(transparent, #000 8px calc(100% - 8px), transparent);
+  mask-composite: intersect;
+}
+
+.use-item.is-open > .use-scene {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.use-scene svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.use-scene text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.us-lamp {
+  opacity: 0;
+  transition: opacity 70ms linear;
+}
+
+.is-lit .us-lamp {
+  opacity: 1;
+}
+
+.us-beam {
+  fill: #ffd99a;
+}
+
+.is-lit .us-beam {
+  opacity: 0.2;
+}
+
+.us-ring {
+  fill: none;
+  stroke: #ff9a4d;
+  stroke-width: 2;
+  stroke-dasharray: 16 7.56;
+  stroke-dashoffset: 8;
+}
+
+.us-now {
+  visibility: hidden;
+}
+
+.us-now.is-on {
+  visibility: visible;
+}
+
+.us-mark {
+  fill: #ffd99a;
+  opacity: 0.28;
+}
+
+.us-ink .us-mark {
+  fill: #b8431c;
+}
+
+.us-mark.is-on {
+  opacity: 1;
+}
+
+.us-chart {
+  fill: #1b1d17;
+  font-size: 19px;
+}
+
+.us-tick {
+  fill: none;
+  stroke: #3f7d2e;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.us-read {
+  fill: #1b1d17;
+  font-size: 25px;
+  opacity: 0;
+}
+
+.us-read.is-on,
+.us-tick.is-on {
+  opacity: 1;
+}
+
+.us-done {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.is-done .us-done {
+  opacity: 1;
+}
+
+.us-lid {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  transition: transform 500ms var(--spring-bouncy);
+}
+
+.is-done .us-lid {
+  transform: rotate(-32deg);
+}
+
+.us-fire {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* The car rolls in, brakes and waits. The strobe loop in uses.js is also 6 s. */
+.us-car {
+  transform: translateX(var(--to));
+}
+
+.us-brake {
+  opacity: 0.35;
+}
+
+.is-playing .us-car {
+  animation: us-car 6s cubic-bezier(0.15, 0.6, 0.3, 1) both;
+}
+
+.is-playing .us-brake {
+  animation: us-brake 6s linear both;
+}
+
+.is-playing .us-snow {
+  animation: us-snow 9s linear infinite;
+}
+
+.is-playing .us-waves {
+  animation: us-waves 3s ease-in-out infinite alternate;
+}
+
+.is-playing .us-fire {
+  animation: us-fire 700ms ease-in-out infinite alternate;
+}
+
+@keyframes us-car {
+  from { transform: translateX(var(--from)); }
+  65%, to { transform: translateX(var(--to)); }
+}
+
+@keyframes us-brake {
+  0%, 22% { opacity: 0.35; }
+  26%, to { opacity: 1; }
+}
+
+@keyframes us-snow {
+  to { transform: translateY(100px); }
+}
+
+@keyframes us-waves {
+  to { transform: translateX(10px); }
+}
+
+@keyframes us-fire {
+  to { transform: scale(0.85, 1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .use-item[data-use] > *,
+  .use-scene * {
+    transition: none;
+  }
+}
+
 
 /* ---------- Footer ---------- */
 
