@@ -223,20 +223,21 @@
         beam(x + 15, 42, W) + person(x, 90, 1.12, "#3f7d78") + lamp(id, x + 16, 43, 30) + reader(id, W, "ABC");
     } },
 
-    // A lantern in the woods blinks the clue that opens the chest.
+    // A night game: a scout flashes the clue that opens the chest.
     scouts: { word: "KEY", draw: function (id, W) {
-      function scout(x, y, s, coat) {
+      var uniform = '<path d="M-4-27L0-20 4-27z" fill="#d0522a"/><ellipse cy="-37" rx="10" ry="2.2" fill="#8a6a3c"/><path d="M-5-37q1-8 5-8t5 8z" fill="#a5814c"/>';
+      // The friend watching, with no phone.
+      function friend(x, y, s, coat) {
         return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><path d="M-3-14L-4 0M3-14L4 0" stroke="#0b1220" stroke-width="5" stroke-linecap="round"/><path d="M-7-12L-6-26Q0-31 6-26L7-12Z" fill="' + coat +
-          '"/><path d="M-4-27L0-20 4-27z" fill="#d0522a"/><path d="M-5-25L-9-14M5-25L10-16" stroke="' + coat + '" stroke-width="4" stroke-linecap="round"/><circle cy="-34" r="5" fill="#dca87c"/><ellipse cy="-37" rx="10" ry="2.2" fill="#8a6a3c"/><path d="M-5-37q1-8 5-8t5 8z" fill="#a5814c"/></g>';
+          '"/><path d="M-5-25L-9-14M5-25L10-16" stroke="' + coat + '" stroke-width="4" stroke-linecap="round"/><circle cy="-34" r="5" fill="#dca87c"/>' + uniform + "</g>";
       }
       var x = Math.max(66, W * 0.2);
       var chest = Math.max(100, W * 0.38);
       return sky(id, W, "#0b1c1c", "#2b5145") + stars(W) +
         across(W, 33, function (t, i) { return pine(t, 78, 40 + (i * 13) % 24, "#1a3a33"); }) +
         '<path d="M0 77Q' + W / 2 + " 71 " + W + ' 77V100H0z" fill="#132a22"/>' +
-        '<path d="M-4 100Q8 50 2 0V-300H16V0Q14 50 26 100z" fill="#2a1c14"/><path d="M10 10Q' + x * 0.6 + " 3 " + (x + 8) + ' 9" stroke="#2a1c14" stroke-width="5" stroke-linecap="round" fill="none"/>' +
-        beam(x, 25, W) + '<g transform="translate(' + (x - 62.4) + ' -21.4) scale(.8)"><path d="M78 36v9" stroke="#c9b58f" stroke-width="1.5"/><path d="M72 48q6-8 12 0z" fill="#c9b58f"/><rect x="71" y="48" width="14" height="19" rx="2" fill="#24403a" stroke="#c9b58f" stroke-width="1.8"/><path d="M69 67h18v4H69z" fill="#c9b58f"/></g>' +
-        lamp(id, x, 25, 32) + scout(x - 24, 93, 1, "#6b7a3a") + scout(x + 8, 95, 0.85, "#87904d") +
+        '<path d="M-4 100Q8 50 2 0V-300H16V0Q14 50 26 100z" fill="#2a1c14"/>' +
+        beam(x + 16, 45, W) + friend(x - 25, 94, 0.88, "#87904d") + person(x, 94, 1.12, "#6b7a3a", uniform) + lamp(id, x + 16, 47, 32) +
         '<g transform="translate(' + chest + ' 66) scale(.8)"><g class="us-done"><circle cx="25" cy="14" r="34" fill="url(#us-glow-' + id + ')"/></g><g class="us-lid"><path d="M0 14Q0 0 12 0H38Q50 0 50 14z" fill="#9a6432"/><path d="M9 1v13M41 1v13" stroke="#e9c46a" stroke-width="3"/></g>' +
         '<rect y="14" width="50" height="22" rx="2" fill="#7a4c24"/><path d="M9 14v22M41 14v22M0 15h50" stroke="#e9c46a" stroke-width="3"/><rect x="20" y="12" width="10" height="12" rx="2" fill="#e9c46a"/><circle cx="25" cy="17" r="1.8" fill="#3a2412"/></g>' +
         reader(id, W, "KEY");
@@ -381,7 +382,8 @@
         if (open === item) hide(); else show(item);
       });
     });
-    document.addEventListener("click", function (event) {
+    // Not "click": iPhone and iPad send no click for taps on plain page areas.
+    document.addEventListener("pointerup", function (event) {
       if (open && !open.contains(event.target)) hide();
     });
     document.addEventListener("keydown", function (event) {
